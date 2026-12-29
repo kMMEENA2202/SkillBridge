@@ -29,12 +29,6 @@ public class AdminController {
         this.applicationRepository = applicationRepository;
     }
 
-    // Admin Login Page
-    @GetMapping("/login")
-    public String loginPage() {
-        return "admin-login";
-    }
-
     // Admin Login
     @PostMapping("/login")
     public String login(

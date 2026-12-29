@@ -1955,3 +1955,8 @@ footer p {
 		     background: #ffffff;
 		     border-color: #93c5fd;
 		 }
+		 .required {
+		     color: rgb(232, 0, 0);
+		     font-weight: bold;
+		     font-size: 16px;
+		 }
