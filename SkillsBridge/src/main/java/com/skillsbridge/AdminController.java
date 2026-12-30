@@ -4,7 +4,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
+import org.springframework.security.crypto.password.PasswordEncoder;
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
@@ -14,19 +14,22 @@ public class AdminController {
     private final CompanyRepository companyRepository;
     private final ProgramRepository programRepository;
     private final ApplicationRepository applicationRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public AdminController(
             AdminRepository adminRepository,
             UserRepository userRepository,
             CompanyRepository companyRepository,
             ProgramRepository programRepository,
-            ApplicationRepository applicationRepository) {
+            ApplicationRepository applicationRepository,
+            PasswordEncoder passwordEncoder) {
 
         this.adminRepository = adminRepository;
         this.userRepository = userRepository;
         this.companyRepository = companyRepository;
         this.programRepository = programRepository;
         this.applicationRepository = applicationRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     // Admin Login
@@ -37,11 +40,15 @@ public class AdminController {
             HttpSession session,
             Model model) {
 
-        Admin admin = adminRepository.findByEmail(email.trim());
+        Admin admin = adminRepository.findByEmail(email.trim().toLowerCase());
 
         if (admin != null &&
             admin.getPassword() != null &&
-            admin.getPassword().equals(password)) {
+            admin.getStatus().equals("ACTIVE")
+            && passwordEncoder.matches(
+                    password,
+                    admin.getPassword()
+            )) {
 
             session.setAttribute("loggedInAdmin", admin);
 

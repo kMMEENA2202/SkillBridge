@@ -3,19 +3,31 @@ package com.skillsbridge;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "admins")
+@Table(name = "ADMIN")
 public class Admin {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ADMIN_ID")
     private Long id;
 
-    @Column(unique = true, nullable = false)
-    private String email;
-
-    private String password;
-
+    @Column(name = "FULL_NAME", nullable = false)
     private String name;
+    
+    @Column(name = "EMAIL", unique = true, nullable = false)
+    private String email;
+    
+    @Column(name = "PHONE", unique = true, nullable = false)
+    private String phone;
+
+    @Column(name = "PASSWORD", nullable = false)
+    private String password;
+    
+    @Column(name = "ROLE")
+    private String role = "ADMIN";
+    
+    @Column(name = "STATUS")
+    private String status = "ACTIVE";
 
     public Long getId() {
         return id;
@@ -23,6 +35,14 @@ public class Admin {
 
     public void setId(Long id) {
         this.id = id;
+    }
+    
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getEmail() {
@@ -33,6 +53,14 @@ public class Admin {
         this.email = email;
     }
 
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+    
     public String getPassword() {
         return password;
     }
@@ -40,12 +68,20 @@ public class Admin {
     public void setPassword(String password) {
         this.password = password;
     }
-
-    public String getName() {
-        return name;
+    
+    public String getRole() {
+        return role;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
